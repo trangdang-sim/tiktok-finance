@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5 Chiêu Độ Lại Túi Tiền - TikTok Finance</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;800;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #060810;
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+    }
+
+    #host-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .bottom-scrim {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 1080px;
+      height: 680px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(6,8,16,0.75) 40%, rgba(6,8,16,0.96) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .broll-layer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1080px;
+      height: 1920px;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      z-index: 3;
+      opacity: 0;
+      transform-origin: center center;
+    }
+
+    .broll-scrim {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #060810;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #caption-zone {
+      position: absolute;
+      bottom: 420px;
+      left: 0;
+      width: 1080px;
+      height: 220px;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .caption-group {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      max-width: 100%;
+      padding: 0 60px;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .caption-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 14px;
+      line-height: 1.2;
+    }
+
+    .cw {
+      display: inline-block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      text-shadow:
+        0 2px 8px rgba(0,0,0,0.8),
+        0 0 24px rgba(0,0,0,0.5);
+      transform-origin: bottom center;
+      will-change: transform, color, text-shadow;
+    }
+
+
+
+    #ticker {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 1080px;
+      height: 72px;
+      background: #F5C518;
+      display: flex;
+      align-items: center;
+      z-index: 15;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker-scroll 22s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 30px;
+      font-weight: 700;
+      color: #060810;
+      letter-spacing: 0.04em;
+      padding: 0 40px;
+    }
+
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .stat-card {
+      position: absolute;
+      left: 60px;
+      background: rgba(15,21,35,0.92);
+      border: 1.5px solid #1E2D45;
+      border-left: 4px solid #F5C518;
+      border-radius: 12px;
+      padding: 28px 40px;
+      z-index: 12;
+      opacity: 0;
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-label {
+      font-size: 27px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 92px;
+      font-weight: 900;
+      color: #F5C518;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .stat-unit {
+      font-size: 40px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+    }
+
+    #cta-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1080px;
+      height: 1920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6,8,16,0.9);
+      z-index: 18;
+      opacity: 0;
+      gap: 40px;
+    }
+
+    .cta-main {
+      font-size: 78px;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-align: center;
+      line-height: 1.12;
+      padding: 0 80px;
+    }
+
+    .cta-main .accent { color: #F5C518; }
+
+    .cta-button {
+      background: #F5C518;
+      color: #060810;
+      font-size: 44px;
+      font-weight: 800;
+      padding: 28px 72px;
+      border-radius: 100px;
+      letter-spacing: 0.02em;
+    }
+
+    .cta-sub {
+      font-size: 36px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ─── B-Roll Scene Styles ──────────────────────────────────── */
+    .broll-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #060810;
+      gap: 48px;
+      padding: 120px 80px;
+    }
+    .broll-eyebrow {
+      font-size: 34px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+    /* B1 */
+    .b1-cards { display: flex; gap: 32px; }
+    .b1-card {
+      width: 280px;
+      background: #0F1523;
+      border: 1.5px solid #1E2D45;
+      border-radius: 18px;
+      padding: 32px 28px;
+      text-align: center;
+      opacity: 0;
+    }
+    .b1-item-tag { font-size: 28px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .b1-price    { font-size: 44px; font-weight: 900; color: #F5C518; margin-bottom: 14px; }
+    .b1-add      { font-size: 22px; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.06em; }
+    .b1-total-bar {
+      width: 880px;
+      background: #F5C518;
+      border-radius: 16px;
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    .b1-total-label { font-size: 28px; font-weight: 700; color: #060810; text-transform: uppercase; letter-spacing: 0.06em; }
+    .b1-total-val   { font-size: 48px; font-weight: 900; color: #060810; }
+    /* B3 */
+    .b3-card {
+      width: 880px;
+      height: 480px;
+      background: linear-gradient(135deg, #0F1523 0%, #1a2640 100%);
+      border: 1.5px solid #1E2D45;
+      border-radius: 28px;
+      padding: 56px 60px;
+      position: relative;
+      opacity: 0;
+      flex-shrink: 0;
+    }
+    .b3-chip   { width: 68px; height: 48px; background: linear-gradient(135deg, #F5C518 0%, #c9960e 100%); border-radius: 10px; margin-bottom: 52px; }
+    .b3-number { font-size: 40px; font-weight: 500; color: rgba(255,255,255,0.75); letter-spacing: 0.15em; margin-bottom: 24px; }
+    .b3-name   { font-size: 28px; font-weight: 500; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+    .b3-logo   { position: absolute; bottom: 48px; right: 56px; font-size: 52px; font-weight: 900; color: #F5C518; letter-spacing: 0.06em; font-style: italic; }
+    .b3-pts-box {
+      width: 880px;
+      background: #0F1523;
+      border: 1.5px solid #1E2D45;
+      border-left: 5px solid #00D084;
+      border-radius: 16px;
+      padding: 32px 48px;
+      opacity: 0;
+      flex-shrink: 0;
+    }
+    .b3-pts-label { font-size: 26px; font-weight: 500; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .b3-pts-val   { font-size: 68px; font-weight: 900; color: #00D084; letter-spacing: -0.02em; }
+    /* B4 */
+    .b4-app { width: 880px; background: #0F1523; border: 1.5px solid #1E2D45; border-radius: 24px; overflow: hidden; opacity: 0; }
+    .b4-app-hdr { background: #1E2D45; padding: 28px 48px; font-size: 30px; font-weight: 700; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.1em; }
+    .b4-row { display: flex; justify-content: space-between; align-items: center; padding: 32px 48px; border-bottom: 1px solid #1E2D45; }
+    .b4-row-label { font-size: 30px; font-weight: 500; color: rgba(255,255,255,0.55); }
+    .b4-balance   { font-size: 48px; font-weight: 900; color: #F5C518; }
+    .b4-date      { font-size: 32px; font-weight: 500; color: rgba(255,255,255,0.5); }
+    .b4-paid { padding: 36px 48px; display: flex; align-items: center; gap: 24px; opacity: 0; }
+    .b4-check-circle { width: 64px; height: 64px; background: #00D084; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; color: #060810; font-weight: 900; flex-shrink: 0; }
+    .b4-paid-text { font-size: 34px; font-weight: 800; color: #00D084; text-transform: uppercase; }
+    .b4-save-text { font-size: 26px; font-weight: 500; color: rgba(255,255,255,0.45); margin-top: 4px; }
+    /* B5 */
+    .b5-title { font-size: 60px; font-weight: 900; color: #FFFFFF; text-transform: uppercase; letter-spacing: -0.01em; text-align: center; opacity: 0; }
+    .b5-sub   { font-size: 36px; font-weight: 700; color: #F5C518; text-transform: uppercase; letter-spacing: 0.06em; text-align: center; margin-top: -24px; opacity: 0; }
+    .b5-bars  { width: 880px; display: flex; flex-direction: column; gap: 24px; }
+    .b5-bar-row { display: flex; align-items: center; gap: 24px; opacity: 0; }
+    .b5-month { font-size: 28px; font-weight: 500; color: rgba(255,255,255,0.55); width: 130px; flex-shrink: 0; }
+    .b5-track { flex: 1; height: 16px; background: #1E2D45; border-radius: 8px; overflow: hidden; }
+    .b5-fill  { height: 100%; width: 100%; background: #00D084; border-radius: 8px; transform: scaleX(0); transform-origin: left center; }
+    .b5-check { font-size: 28px; font-weight: 900; color: #00D084; width: 36px; text-align: center; flex-shrink: 0; }
+    .b5-total-badge { background: #F5C518; border-radius: 16px; padding: 24px 56px; font-size: 52px; font-weight: 900; color: #060810; letter-spacing: -0.01em; opacity: 0; }
+    /* B6 */
+    .b6-alert { width: 880px; background: rgba(15,21,35,0.95); border: 1.5px solid rgba(255,60,60,0.4); border-left: 5px solid #FF3C3C; border-radius: 16px; padding: 36px 44px; display: flex; align-items: flex-start; gap: 28px; opacity: 0; }
+    .b6-icon  { width: 64px; height: 64px; background: rgba(255,60,60,0.12); border: 2px solid rgba(255,60,60,0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; color: #FF3C3C; flex-shrink: 0; }
+    .b6-title { font-size: 28px; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+    .b6-msg   { font-size: 38px; font-weight: 800; color: #FFFFFF; }
+    /* B7 */
+    .b7-goal    { width: 880px; background: #0F1523; border: 1.5px solid #1E2D45; border-radius: 20px; padding: 36px 48px; opacity: 0; }
+    .b7-gname   { font-size: 40px; font-weight: 900; color: #FFFFFF; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .b7-pct     { font-size: 36px; font-weight: 900; color: #F5C518; }
+    .b7-track   { width: 100%; height: 16px; background: #1E2D45; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .b7-fill    { height: 100%; width: 0%; background: #F5C518; border-radius: 8px; }
+    .b7-amounts { font-size: 26px; font-weight: 500; color: rgba(255,255,255,0.45); }
+  </style>
+</head>
+
+<body>
+
+<div id="root" data-composition-id="tiktok-finance" data-start="0" data-duration="64" data-width="1080" data-height="1920">
+
+  <!-- Host video — muted, HyperFrames điều khiển playback -->
+  <video
+    id="host-video"
+    data-track-index="0"
+    data-start="0"
+    data-duration="64"
+    src="assets/host_fixed.mp4"
+    muted
+    playsinline
+  ></video>
+
+  <!-- Âm thanh host thật (separate audio element) -->
+  <audio
+    id="host-audio"
+    data-track-index="1"
+    data-start="0"
+    data-duration="64"
+    data-volume="1"
+    src="assets/host_fixed.mp4"
+  ></audio>
+
+  <!-- Nhạc nền — volume thấp để không át giọng host -->
+  <audio
+    id="bg-music"
+    data-track-index="2"
+    data-start="0"
+    data-volume="0.06"
+    src="assets/music/bg.mp3"
+    loop
+  ></audio>
+
+  <!-- B-roll scenes — HTML/CSS/GSAP animated, no external assets needed -->
+
+  <!-- broll-1: Ngáo mua sắm (13–18s) -->
+  <div id="broll-1" class="broll-layer">
+    <div class="broll-scene">
+      <div id="b1-label" class="broll-eyebrow">BỆNH NGÁO MUA SẮM</div>
+      <div class="b1-cards">
+        <div id="b1-c1" class="b1-card">
+          <div class="b1-item-tag">GIÀY</div>
+          <div class="b1-price">₫299k</div>
+          <div class="b1-add">+ GIỎ HÀNG</div>
+        </div>
+        <div id="b1-c2" class="b1-card">
+          <div class="b1-item-tag">TÚI</div>
+          <div class="b1-price">₫499k</div>
+          <div class="b1-add">+ GIỎ HÀNG</div>
+        </div>
+        <div id="b1-c3" class="b1-card">
+          <div class="b1-item-tag">ÁO</div>
+          <div class="b1-price">₫349k</div>
+          <div class="b1-add">+ GIỎ HÀNG</div>
+        </div>
+      </div>
+      <div id="b1-total-bar" class="b1-total-bar">
+        <span class="b1-total-label">Tổng giỏ hàng</span>
+        <span class="b1-total-val">₫<span id="b1-counter">0</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- broll-2: Đợi 48 tiếng — giữ nguyên -->
+  <div id="broll-2" class="broll-layer" style="background-image:url('assets/broll/02_timer.gif')"></div>
+
+  <!-- broll-3: Thẻ tín dụng + điểm thưởng (26–30s) -->
+  <div id="broll-3" class="broll-layer">
+    <div class="broll-scene">
+      <div id="b3-eyebrow" class="broll-eyebrow">DÙNG THẺ TÍN DỤNG ĐÚNG CÁCH</div>
+      <div id="b3-card" class="b3-card">
+        <div class="b3-chip"></div>
+        <div class="b3-number">•••• •••• •••• 1234</div>
+        <div class="b3-name">NGUYEN VAN A</div>
+        <div class="b3-logo">VISA</div>
+      </div>
+      <div id="b3-pts-box" class="b3-pts-box">
+        <div class="b3-pts-label">Điểm thưởng tháng này</div>
+        <div class="b3-pts-val">+<span id="b3-pts">0</span> pts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- broll-4: Trả sạch cuối tháng (31–35s) -->
+  <div id="broll-4" class="broll-layer">
+    <div class="broll-scene">
+      <div id="b4-app" class="b4-app">
+        <div class="b4-app-hdr">Ngân hàng</div>
+        <div class="b4-row">
+          <span class="b4-row-label">Dư nợ thẻ tín dụng</span>
+          <span id="b4-bal" class="b4-balance">₫4.200.000</span>
+        </div>
+        <div class="b4-row">
+          <span class="b4-row-label">Hạn thanh toán</span>
+          <span class="b4-date">25/04/2026</span>
+        </div>
+        <div id="b4-paid" class="b4-paid">
+          <div class="b4-check-circle">✓</div>
+          <div>
+            <div class="b4-paid-text">Đã thanh toán toàn bộ</div>
+            <div class="b4-save-text">Tiết kiệm lãi: ₫180.000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- broll-5: Quỹ thoát hiểm × 6 tháng (36–41s) -->
+  <div id="broll-5" class="broll-layer">
+    <div class="broll-scene">
+      <div id="b5-title" class="b5-title">QUỸ THOÁT HIỂM</div>
+      <div id="b5-sub" class="b5-sub">= 6 THÁNG LƯƠNG</div>
+      <div class="b5-bars">
+        <div id="b5-r1" class="b5-bar-row"><span class="b5-month">Tháng 1</span><div class="b5-track"><div id="b5-f1" class="b5-fill"></div></div><span class="b5-check">✓</span></div>
+        <div id="b5-r2" class="b5-bar-row"><span class="b5-month">Tháng 2</span><div class="b5-track"><div id="b5-f2" class="b5-fill"></div></div><span class="b5-check">✓</span></div>
+        <div id="b5-r3" class="b5-bar-row"><span class="b5-month">Tháng 3</span><div class="b5-track"><div id="b5-f3" class="b5-fill"></div></div><span class="b5-check">✓</span></div>
+        <div id="b5-r4" class="b5-bar-row"><span class="b5-month">Tháng 4</span><div class="b5-track"><div id="b5-f4" class="b5-fill"></div></div><span class="b5-check">✓</span></div>
+        <div id="b5-r5" class="b5-bar-row"><span class="b5-month">Tháng 5</span><div class="b5-track"><div id="b5-f5" class="b5-fill"></div></div><span class="b5-check">✓</span></div>
+        <div id="b5-r6" class="b5-bar-row"><span class="b5-month">Tháng 6</span><div class="b5-track"><div id="b5-f6" class="b5-fill"></div></div><span class="b5-check">✓</span></div>
+      </div>
+      <div id="b5-total" class="b5-total-badge">6× LƯƠNG THÁNG</div>
+    </div>
+  </div>
+
+  <!-- broll-6: Tình huống khẩn cấp không có quỹ (41–45s) -->
+  <div id="broll-6" class="broll-layer">
+    <div class="broll-scene">
+      <div id="b6-eyebrow" class="broll-eyebrow">KHI KHÔNG CÓ QUỸ DỰ PHÒNG</div>
+      <div id="b6-a1" class="b6-alert">
+        <div class="b6-icon">!</div>
+        <div>
+          <div class="b6-title">Bị thôi việc đột ngột</div>
+          <div class="b6-msg">Thu nhập về ₫0 ngay lập tức</div>
+        </div>
+      </div>
+      <div id="b6-a2" class="b6-alert">
+        <div class="b6-icon">!</div>
+        <div>
+          <div class="b6-title">Xe hỏng / ốm đau bất ngờ</div>
+          <div class="b6-msg">Chi phí: ₫10 – 20 triệu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- broll-7: Mục tiêu tiết kiệm (47–52s) -->
+  <div id="broll-7" class="broll-layer">
+    <div class="broll-scene">
+      <div id="b7-header" class="broll-eyebrow">MỤC TIÊU TIẾT KIỆM</div>
+      <div id="b7-g1" class="b7-goal">
+        <div class="b7-gname">iPHONE 16 PRO <span id="b7-p1" class="b7-pct">0%</span></div>
+        <div class="b7-track"><div id="b7-f1" class="b7-fill"></div></div>
+        <div class="b7-amounts">₫27.000.000 / ₫34.000.000</div>
+      </div>
+      <div id="b7-g2" class="b7-goal">
+        <div class="b7-gname">ĐÀ LẠT 3 NGÀY <span id="b7-p2" class="b7-pct">0%</span></div>
+        <div class="b7-track"><div id="b7-f2" class="b7-fill"></div></div>
+        <div class="b7-amounts">₫3.500.000 / ₫5.000.000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- broll-8: Tiết kiệm từng tháng — giữ nguyên -->
+  <div id="broll-8" class="broll-layer" style="background-image:url('assets/broll/08_savings.gif')"></div>
+  <div id="broll-scrim" class="broll-scrim"></div>
+
+  <div class="bottom-scrim"></div>
+
+
+  <!-- Ticker bar -->
+  <div id="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">NGÁO MUA SẮM •</span>
+      <span class="ticker-item">QUY TẮC 48 TIẾNG •</span>
+      <span class="ticker-item">THẺ TÍN DỤNG THÔNG MINH •</span>
+      <span class="ticker-item">QUỸ THOÁT HIỂM × 6 •</span>
+      <span class="ticker-item">TIẾT KIỆM MỤC TIÊU •</span>
+      <span class="ticker-item">ĐẦU TƯ DÀI HẠN •</span>
+      <!-- duplicate để cuộn liên tục -->
+      <span class="ticker-item">NGÁO MUA SẮM •</span>
+      <span class="ticker-item">QUY TẮC 48 TIẾNG •</span>
+      <span class="ticker-item">THẺ TÍN DỤNG THÔNG MINH •</span>
+      <span class="ticker-item">QUỸ THOÁT HIỂM × 6 •</span>
+      <span class="ticker-item">TIẾT KIỆM MỤC TIÊU •</span>
+      <span class="ticker-item">ĐẦU TƯ DÀI HẠN •</span>
+    </div>
+  </div>
+
+  <!-- Caption zone — karaoke tự động từ transcript -->
+  <div id="caption-zone"></div>
+
+  <!-- CTA cuối video -->
+  <div id="cta-overlay">
+    <div class="cta-main">Còn chiêu thứ 5<br>cực gắt —<br><span class="accent">Follow để không bỏ lỡ!</span></div>
+    <div class="cta-button">Follow Ngay 👆</div>
+    <div class="cta-sub">Mỗi ngày 1 chiêu tài chính thực chiến</div>
+  </div>
+
+</div><!-- /root -->
+
+  <!--
+    ═══════════════════════════════════════════════════════════════
+    TRANSCRIPT — Timestamps khớp với host_fixed.mp4 (64s)
+    Video bắt đầu ngay từ giây 0 (không có black screen).
+
+    SAU KHI PREVIEW: Nếu caption lệch, điều chỉnh các giá trị
+    "start" và "end" cho đúng với tốc độ nói thật của host.
+    ═══════════════════════════════════════════════════════════════
+  -->
+  <script id="transcript-data" type="application/json">
+  [
+    {
+        "text": "Anh",
+        "start": 0,
+        "end": 0.28
+    },
+    {
+        "text": "em",
+        "start": 0.28,
+        "end": 0.38
+    },
+    {
+        "text": "có",
+        "start": 0.38,
+        "end": 0.52
+    },
+    {
+        "text": "bao",
+        "start": 0.52,
+        "end": 0.62
+    },
+    {
+        "text": "giờ",
+        "start": 0.62,
+        "end": 0.74
+    },
+    {
+        "text": "tự",
+        "start": 0.74,
+        "end": 0.88
+    },
+    {
+        "text": "hỏi,",
+        "start": 0.88,
+        "end": 1.1
+    },
+    {
+        "text": "tại",
+        "start": 1.32,
+        "end": 1.44
+    },
+    {
+        "text": "sao",
+        "start": 1.44,
+        "end": 1.6
+    },
+    {
+        "text": "mình",
+        "start": 1.6,
+        "end": 1.74
+    },
+    {
+        "text": "cày",
+        "start": 1.74,
+        "end": 1.92
+    },
+    {
+        "text": "như",
+        "start": 1.92,
+        "end": 2.08
+    },
+    {
+        "text": "trâu",
+        "start": 2.08,
+        "end": 2.28
+    },
+    {
+        "text": "mà",
+        "start": 2.28,
+        "end": 2.46
+    },
+    {
+        "text": "ví",
+        "start": 2.46,
+        "end": 2.58
+    },
+    {
+        "text": "rỗng",
+        "start": 2.58,
+        "end": 2.76
+    },
+    {
+        "text": "tuếch",
+        "start": 2.76,
+        "end": 2.98
+    },
+    {
+        "text": "",
+        "start": 2.98,
+        "end": 3.1
+    },
+    {
+        "text": "vào",
+        "start": 3.1,
+        "end": 3.26
+    },
+    {
+        "text": "cuối",
+        "start": 3.26,
+        "end": 3.44
+    },
+    {
+        "text": "tháng",
+        "start": 3.44,
+        "end": 3.56
+    },
+    {
+        "text": "không?",
+        "start": 3.56,
+        "end": 3.74
+    },
+    {
+        "text": "Chào",
+        "start": 4.12,
+        "end": 4.24
+    },
+    {
+        "text": "anh",
+        "start": 4.24,
+        "end": 4.4
+    },
+    {
+        "text": "em",
+        "start": 4.4,
+        "end": 4.5
+    },
+    {
+        "text": "nhé!",
+        "start": 4.5,
+        "end": 4.7
+    },
+    {
+        "text": "Lại",
+        "start": 5.08,
+        "end": 5.18
+    },
+    {
+        "text": "là",
+        "start": 5.18,
+        "end": 5.3
+    },
+    {
+        "text": "mình",
+        "start": 5.3,
+        "end": 5.4
+    },
+    {
+        "text": "đây,",
+        "start": 5.4,
+        "end": 5.56
+    },
+    {
+        "text": "năm",
+        "start": 5.98,
+        "end": 6.06
+    },
+    {
+        "text": "2026",
+        "start": 6.06,
+        "end": 6.54
+    },
+    {
+        "text": "tới",
+        "start": 6.54,
+        "end": 6.78
+    },
+    {
+        "text": "nơi",
+        "start": 6.78,
+        "end": 6.96
+    },
+    {
+        "text": "rồi,",
+        "start": 6.96,
+        "end": 7.16
+    },
+    {
+        "text": "đừng",
+        "start": 7.4,
+        "end": 7.52
+    },
+    {
+        "text": "để",
+        "start": 7.52,
+        "end": 7.64
+    },
+    {
+        "text": "bản",
+        "start": 7.64,
+        "end": 7.78
+    },
+    {
+        "text": "thân",
+        "start": 7.78,
+        "end": 7.94
+    },
+    {
+        "text": "rơi",
+        "start": 7.94,
+        "end": 8.08
+    },
+    {
+        "text": "vào",
+        "start": 8.08,
+        "end": 8.2
+    },
+    {
+        "text": "cái",
+        "start": 8.2,
+        "end": 8.3
+    },
+    {
+        "text": "vòng",
+        "start": 8.3,
+        "end": 8.46
+    },
+    {
+        "text": "xoáy",
+        "start": 8.46,
+        "end": 8.7
+    },
+    {
+        "text": "lương",
+        "start": 8.7,
+        "end": 8.74
+    },
+    {
+        "text": "về,",
+        "start": 8.74,
+        "end": 9.02
+    },
+    {
+        "text": "trả",
+        "start": 9.24,
+        "end": 9.32
+    },
+    {
+        "text": "nợ,",
+        "start": 9.32,
+        "end": 9.54
+    },
+    {
+        "text": "hết",
+        "start": 9.76,
+        "end": 9.84
+    },
+    {
+        "text": "tiền",
+        "start": 9.84,
+        "end": 9.98
+    },
+    {
+        "text": "nữa.",
+        "start": 9.98,
+        "end": 10.18
+    },
+    {
+        "text": "Để",
+        "start": 10.68,
+        "end": 10.76
+    },
+    {
+        "text": "mình",
+        "start": 10.76,
+        "end": 10.88
+    },
+    {
+        "text": "chỉ",
+        "start": 10.88,
+        "end": 11.04
+    },
+    {
+        "text": "cho",
+        "start": 11.04,
+        "end": 11.16
+    },
+    {
+        "text": "anh",
+        "start": 11.16,
+        "end": 11.3
+    },
+    {
+        "text": "em",
+        "start": 11.3,
+        "end": 11.44
+    },
+    {
+        "text": "5",
+        "start": 11.44,
+        "end": 11.6
+    },
+    {
+        "text": "chiêu",
+        "start": 11.6,
+        "end": 11.78
+    },
+    {
+        "text": "độ",
+        "start": 11.78,
+        "end": 11.88
+    },
+    {
+        "text": "lại",
+        "start": 11.88,
+        "end": 12.04
+    },
+    {
+        "text": "túi",
+        "start": 12.04,
+        "end": 12.24
+    },
+    {
+        "text": "tiền",
+        "start": 12.24,
+        "end": 12.32
+    },
+    {
+        "text": "cực",
+        "start": 12.32,
+        "end": 12.5
+    },
+    {
+        "text": "gắt",
+        "start": 12.5,
+        "end": 12.62
+    },
+    {
+        "text": "nhé!",
+        "start": 12.62,
+        "end": 12.86
+    },
+    {
+        "text": "Đầu",
+        "start": 13.2,
+        "end": 13.34
+    },
+    {
+        "text": "tiên,",
+        "start": 13.34,
+        "end": 13.54
+    },
+    {
+        "text": "trị",
+        "start": 13.8,
+        "end": 13.88
+    },
+    {
+        "text": "dứt",
+        "start": 13.88,
+        "end": 14
+    },
+    {
+        "text": "điểm",
+        "start": 14,
+        "end": 14.18
+    },
+    {
+        "text": "bệnh",
+        "start": 14.18,
+        "end": 14.36
+    },
+    {
+        "text": "ngáo",
+        "start": 14.36,
+        "end": 14.52
+    },
+    {
+        "text": "mua",
+        "start": 14.52,
+        "end": 14.68
+    },
+    {
+        "text": "sắm,",
+        "start": 14.68,
+        "end": 14.84
+    },
+    {
+        "text": "thấy",
+        "start": 15.16,
+        "end": 15.24
+    },
+    {
+        "text": "đôi",
+        "start": 15.24,
+        "end": 15.36
+    },
+    {
+        "text": "giày",
+        "start": 15.36,
+        "end": 15.54
+    },
+    {
+        "text": "mới",
+        "start": 15.54,
+        "end": 15.66
+    },
+    {
+        "text": "hay",
+        "start": 15.66,
+        "end": 15.84
+    },
+    {
+        "text": "cái",
+        "start": 15.84,
+        "end": 15.94
+    },
+    {
+        "text": "bàn",
+        "start": 15.94,
+        "end": 16.1
+    },
+    {
+        "text": "phím",
+        "start": 16.1,
+        "end": 16.26
+    },
+    {
+        "text": "cơ",
+        "start": 16.26,
+        "end": 16.46
+    },
+    {
+        "text": "trên",
+        "start": 16.46,
+        "end": 16.62
+    },
+    {
+        "text": "shopping,",
+        "start": 16.62,
+        "end": 16.84
+    },
+    {
+        "text": "đừng",
+        "start": 17.26,
+        "end": 17.36
+    },
+    {
+        "text": "bấm",
+        "start": 17.36,
+        "end": 17.48
+    },
+    {
+        "text": "mua",
+        "start": 17.48,
+        "end": 17.64
+    },
+    {
+        "text": "ngay,",
+        "start": 17.64,
+        "end": 17.8
+    },
+    {
+        "text": "hãy",
+        "start": 18.1,
+        "end": 18.18
+    },
+    {
+        "text": "đợi",
+        "start": 18.18,
+        "end": 18.32
+    },
+    {
+        "text": "đúng",
+        "start": 18.32,
+        "end": 18.42
+    },
+    {
+        "text": "48",
+        "start": 18.42,
+        "end": 18.74
+    },
+    {
+        "text": "tiếng.",
+        "start": 18.74,
+        "end": 19.08
+    },
+    {
+        "text": "Tin",
+        "start": 19.44,
+        "end": 19.58
+    },
+    {
+        "text": "mình",
+        "start": 19.58,
+        "end": 19.7
+    },
+    {
+        "text": "đi,",
+        "start": 19.7,
+        "end": 19.88
+    },
+    {
+        "text": "80",
+        "start": 20.1,
+        "end": 20.28
+    },
+    {
+        "text": "%",
+        "start": 20.28,
+        "end": 20.62
+    },
+    {
+        "text": "trường",
+        "start": 20.62,
+        "end": 20.8
+    },
+    {
+        "text": "hợp",
+        "start": 20.8,
+        "end": 20.92
+    },
+    {
+        "text": "sau",
+        "start": 20.92,
+        "end": 21.06
+    },
+    {
+        "text": "2",
+        "start": 21.06,
+        "end": 21.2
+    },
+    {
+        "text": "ngày",
+        "start": 21.2,
+        "end": 21.28
+    },
+    {
+        "text": "anh",
+        "start": 21.28,
+        "end": 21.42
+    },
+    {
+        "text": "em",
+        "start": 21.42,
+        "end": 21.52
+    },
+    {
+        "text": "sẽ",
+        "start": 21.52,
+        "end": 21.64
+    },
+    {
+        "text": "thấy.",
+        "start": 21.64,
+        "end": 21.8
+    },
+    {
+        "text": "Ờ,",
+        "start": 21.8,
+        "end": 22.3
+    },
+    {
+        "text": "thật",
+        "start": 22.54,
+        "end": 22.62
+    },
+    {
+        "text": "ra",
+        "start": 22.62,
+        "end": 22.78
+    },
+    {
+        "text": "cũng",
+        "start": 22.78,
+        "end": 22.9
+    },
+    {
+        "text": "chả",
+        "start": 22.9,
+        "end": 23.08
+    },
+    {
+        "text": "cần",
+        "start": 23.08,
+        "end": 23.22
+    },
+    {
+        "text": "lắm,",
+        "start": 23.22,
+        "end": 23.38
+    },
+    {
+        "text": "tiền",
+        "start": 23.74,
+        "end": 23.86
+    },
+    {
+        "text": "đó",
+        "start": 23.86,
+        "end": 24
+    },
+    {
+        "text": "để",
+        "start": 24,
+        "end": 24.14
+    },
+    {
+        "text": "làm",
+        "start": 24.14,
+        "end": 24.24
+    },
+    {
+        "text": "việc",
+        "start": 24.24,
+        "end": 24.38
+    },
+    {
+        "text": "khác",
+        "start": 24.38,
+        "end": 24.56
+    },
+    {
+        "text": "sướng",
+        "start": 24.56,
+        "end": 24.8
+    },
+    {
+        "text": "hơn.",
+        "start": 24.8,
+        "end": 24.94
+    },
+    {
+        "text": "Thứ",
+        "start": 25.34,
+        "end": 25.5
+    },
+    {
+        "text": "2,",
+        "start": 25.5,
+        "end": 25.72
+    },
+    {
+        "text": "dùng",
+        "start": 26.06,
+        "end": 26.16
+    },
+    {
+        "text": "thẻ",
+        "start": 26.16,
+        "end": 26.32
+    },
+    {
+        "text": "tín",
+        "start": 26.32,
+        "end": 26.5
+    },
+    {
+        "text": "dụng",
+        "start": 26.5,
+        "end": 26.68
+    },
+    {
+        "text": "như",
+        "start": 26.68,
+        "end": 26.78
+    },
+    {
+        "text": "một",
+        "start": 26.78,
+        "end": 26.9
+    },
+    {
+        "text": "dân",
+        "start": 26.9,
+        "end": 27.02
+    },
+    {
+        "text": "chuyên,",
+        "start": 27.02,
+        "end": 27.24
+    },
+    {
+        "text": "mình",
+        "start": 27.48,
+        "end": 27.58
+    },
+    {
+        "text": "luôn",
+        "start": 27.58,
+        "end": 27.74
+    },
+    {
+        "text": "quẹt",
+        "start": 27.74,
+        "end": 28
+    },
+    {
+        "text": "thẻ",
+        "start": 28,
+        "end": 28.12
+    },
+    {
+        "text": "để",
+        "start": 28.12,
+        "end": 28.32
+    },
+    {
+        "text": "lấy",
+        "start": 28.32,
+        "end": 28.4
+    },
+    {
+        "text": "điểm",
+        "start": 28.4,
+        "end": 28.58
+    },
+    {
+        "text": "thưởng,",
+        "start": 28.58,
+        "end": 28.78
+    },
+    {
+        "text": "hoàn",
+        "start": 29.04,
+        "end": 29.18
+    },
+    {
+        "text": "tiền",
+        "start": 29.18,
+        "end": 29.34
+    },
+    {
+        "text": "đi",
+        "start": 29.34,
+        "end": 29.46
+    },
+    {
+        "text": "grab,",
+        "start": 29.46,
+        "end": 29.66
+    },
+    {
+        "text": "mua",
+        "start": 29.9,
+        "end": 29.98
+    },
+    {
+        "text": "sắm.",
+        "start": 29.98,
+        "end": 30.18
+    },
+    {
+        "text": "Nhưng,",
+        "start": 30.38,
+        "end": 30.62
+    },
+    {
+        "text": "quy",
+        "start": 30.86,
+        "end": 30.96
+    },
+    {
+        "text": "tắc",
+        "start": 30.96,
+        "end": 31.08
+    },
+    {
+        "text": "thép",
+        "start": 31.08,
+        "end": 31.26
+    },
+    {
+        "text": "là,",
+        "start": 31.26,
+        "end": 31.44
+    },
+    {
+        "text": "cuối",
+        "start": 31.78,
+        "end": 31.86
+    },
+    {
+        "text": "tháng",
+        "start": 31.86,
+        "end": 32.04
+    },
+    {
+        "text": "phải",
+        "start": 32.04,
+        "end": 32.2
+    },
+    {
+        "text": "trả",
+        "start": 32.2,
+        "end": 32.36
+    },
+    {
+        "text": "sạch",
+        "start": 32.36,
+        "end": 32.52
+    },
+    {
+        "text": "sành",
+        "start": 32.52,
+        "end": 32.7
+    },
+    {
+        "text": "sanh.",
+        "start": 32.7,
+        "end": 32.9
+    },
+    {
+        "text": "Đừng",
+        "start": 33.42,
+        "end": 33.62
+    },
+    {
+        "text": "để",
+        "start": 33.62,
+        "end": 33.78
+    },
+    {
+        "text": "ngân",
+        "start": 33.78,
+        "end": 33.92
+    },
+    {
+        "text": "hàng",
+        "start": 33.92,
+        "end": 34.06
+    },
+    {
+        "text": "ăn",
+        "start": 34.06,
+        "end": 34.18
+    },
+    {
+        "text": "một",
+        "start": 34.18,
+        "end": 34.3
+    },
+    {
+        "text": "đồng",
+        "start": 34.3,
+        "end": 34.44
+    },
+    {
+        "text": "lãi",
+        "start": 34.44,
+        "end": 34.66
+    },
+    {
+        "text": "nào",
+        "start": 34.66,
+        "end": 34.78
+    },
+    {
+        "text": "của",
+        "start": 34.78,
+        "end": 34.9
+    },
+    {
+        "text": "anh",
+        "start": 34.9,
+        "end": 35
+    },
+    {
+        "text": "em",
+        "start": 35,
+        "end": 35.1
+    },
+    {
+        "text": "mình",
+        "start": 35.1,
+        "end": 35.22
+    },
+    {
+        "text": "cả.",
+        "start": 35.22,
+        "end": 35.42
+    },
+    {
+        "text": "Thứ",
+        "start": 35.84,
+        "end": 35.92
+    },
+    {
+        "text": "3,",
+        "start": 35.92,
+        "end": 36.08
+    },
+    {
+        "text": "phải",
+        "start": 36.28,
+        "end": 36.28
+    },
+    {
+        "text": "có",
+        "start": 36.28,
+        "end": 36.4
+    },
+    {
+        "text": "quỹ",
+        "start": 36.4,
+        "end": 36.54
+    },
+    {
+        "text": "thoát",
+        "start": 36.54,
+        "end": 36.66
+    },
+    {
+        "text": "hiểm,",
+        "start": 36.66,
+        "end": 36.86
+    },
+    {
+        "text": "tính",
+        "start": 37.12,
+        "end": 37.2
+    },
+    {
+        "text": "xem",
+        "start": 37.2,
+        "end": 37.32
+    },
+    {
+        "text": "mỗi",
+        "start": 37.32,
+        "end": 37.46
+    },
+    {
+        "text": "tháng",
+        "start": 37.46,
+        "end": 37.6
+    },
+    {
+        "text": "anh",
+        "start": 37.6,
+        "end": 37.74
+    },
+    {
+        "text": "em",
+        "start": 37.74,
+        "end": 37.9
+    },
+    {
+        "text": "tiêu",
+        "start": 37.9,
+        "end": 38.02
+    },
+    {
+        "text": "bao",
+        "start": 38.02,
+        "end": 38.14
+    },
+    {
+        "text": "nhiêu",
+        "start": 38.14,
+        "end": 38.38
+    },
+    {
+        "text": "rồi",
+        "start": 38.38,
+        "end": 38.6
+    },
+    {
+        "text": "nhân",
+        "start": 38.6,
+        "end": 38.74
+    },
+    {
+        "text": "6",
+        "start": 38.74,
+        "end": 38.92
+    },
+    {
+        "text": "lên",
+        "start": 38.92,
+        "end": 39.08
+    },
+    {
+        "text": "để",
+        "start": 39.08,
+        "end": 39.48
+    },
+    {
+        "text": "riêng",
+        "start": 39.48,
+        "end": 39.64
+    },
+    {
+        "text": "khoản",
+        "start": 39.64,
+        "end": 39.8
+    },
+    {
+        "text": "đó",
+        "start": 39.8,
+        "end": 39.92
+    },
+    {
+        "text": "ra.",
+        "start": 39.92,
+        "end": 40.08
+    },
+    {
+        "text": "Lỡ",
+        "start": 40.6,
+        "end": 40.78
+    },
+    {
+        "text": "chẳng",
+        "start": 40.78,
+        "end": 40.88
+    },
+    {
+        "text": "may",
+        "start": 40.88,
+        "end": 41.02
+    },
+    {
+        "text": "bị",
+        "start": 41.02,
+        "end": 41.14
+    },
+    {
+        "text": "cho",
+        "start": 41.14,
+        "end": 41.26
+    },
+    {
+        "text": "nghỉ",
+        "start": 41.26,
+        "end": 41.4
+    },
+    {
+        "text": "việc",
+        "start": 41.4,
+        "end": 41.58
+    },
+    {
+        "text": "đột",
+        "start": 41.58,
+        "end": 41.66
+    },
+    {
+        "text": "ngột",
+        "start": 41.66,
+        "end": 41.82
+    },
+    {
+        "text": "hay",
+        "start": 41.82,
+        "end": 41.96
+    },
+    {
+        "text": "xe",
+        "start": 41.96,
+        "end": 42.1
+    },
+    {
+        "text": "hỏng",
+        "start": 42.1,
+        "end": 42.24
+    },
+    {
+        "text": "giữa",
+        "start": 42.24,
+        "end": 42.38
+    },
+    {
+        "text": "đường,",
+        "start": 42.38,
+        "end": 42.58
+    },
+    {
+        "text": "anh",
+        "start": 42.58,
+        "end": 42.92
+    },
+    {
+        "text": "em",
+        "start": 42.92,
+        "end": 43.04
+    },
+    {
+        "text": "vẫn",
+        "start": 43.04,
+        "end": 43.12
+    },
+    {
+        "text": "có",
+        "start": 43.12,
+        "end": 43.22
+    },
+    {
+        "text": "thể",
+        "start": 43.22,
+        "end": 43.32
+    },
+    {
+        "text": "ung",
+        "start": 43.32,
+        "end": 43.5
+    },
+    {
+        "text": "dung",
+        "start": 43.5,
+        "end": 43.58
+    },
+    {
+        "text": "ngồi",
+        "start": 43.58,
+        "end": 43.7
+    },
+    {
+        "text": "cà",
+        "start": 43.7,
+        "end": 43.86
+    },
+    {
+        "text": "phê",
+        "start": 43.86,
+        "end": 44
+    },
+    {
+        "text": "tìm",
+        "start": 44,
+        "end": 44.14
+    },
+    {
+        "text": "hướng",
+        "start": 44.14,
+        "end": 44.24
+    },
+    {
+        "text": "đi",
+        "start": 44.24,
+        "end": 44.34
+    },
+    {
+        "text": "mới",
+        "start": 44.34,
+        "end": 44.48
+    },
+    {
+        "text": "mà",
+        "start": 44.48,
+        "end": 44.62
+    },
+    {
+        "text": "không",
+        "start": 44.62,
+        "end": 44.74
+    },
+    {
+        "text": "phải",
+        "start": 44.74,
+        "end": 44.88
+    },
+    {
+        "text": "xoắn.",
+        "start": 44.88,
+        "end": 45.1
+    },
+    {
+        "text": "Thứ",
+        "start": 45.46,
+        "end": 45.6
+    },
+    {
+        "text": "4,",
+        "start": 45.6,
+        "end": 45.74
+    },
+    {
+        "text": "dự",
+        "start": 46.1,
+        "end": 46.16
+    },
+    {
+        "text": "phòng",
+        "start": 46.16,
+        "end": 46.34
+    },
+    {
+        "text": "cho",
+        "start": 46.34,
+        "end": 46.44
+    },
+    {
+        "text": "những",
+        "start": 46.44,
+        "end": 46.54
+    },
+    {
+        "text": "cuộc",
+        "start": 46.54,
+        "end": 46.66
+    },
+    {
+        "text": "vui",
+        "start": 46.66,
+        "end": 46.82
+    },
+    {
+        "text": "lớn,",
+        "start": 46.82,
+        "end": 47.04
+    },
+    {
+        "text": "anh",
+        "start": 47.3,
+        "end": 47.38
+    },
+    {
+        "text": "em",
+        "start": 47.38,
+        "end": 47.46
+    },
+    {
+        "text": "định",
+        "start": 47.46,
+        "end": 47.62
+    },
+    {
+        "text": "cuối",
+        "start": 47.62,
+        "end": 47.72
+    },
+    {
+        "text": "năm",
+        "start": 47.72,
+        "end": 47.84
+    },
+    {
+        "text": "đổi",
+        "start": 47.84,
+        "end": 48
+    },
+    {
+        "text": "iPhone",
+        "start": 48,
+        "end": 48.18
+    },
+    {
+        "text": "17",
+        "start": 48.18,
+        "end": 48.54
+    },
+    {
+        "text": "hay",
+        "start": 48.54,
+        "end": 48.66
+    },
+    {
+        "text": "rủ",
+        "start": 48.66,
+        "end": 48.8
+    },
+    {
+        "text": "người",
+        "start": 48.8,
+        "end": 48.92
+    },
+    {
+        "text": "yêu",
+        "start": 48.92,
+        "end": 49.04
+    },
+    {
+        "text": "đi",
+        "start": 49.04,
+        "end": 49.14
+    },
+    {
+        "text": "đà",
+        "start": 49.14,
+        "end": 49.24
+    },
+    {
+        "text": "Lạt.",
+        "start": 49.24,
+        "end": 49.48
+    },
+    {
+        "text": "Đừng",
+        "start": 49.7,
+        "end": 49.8
+    },
+    {
+        "text": "đợi",
+        "start": 49.8,
+        "end": 50
+    },
+    {
+        "text": "đến",
+        "start": 50,
+        "end": 50.06
+    },
+    {
+        "text": "lúc",
+        "start": 50.06,
+        "end": 50.2
+    },
+    {
+        "text": "đó",
+        "start": 50.2,
+        "end": 50.28
+    },
+    {
+        "text": "mới",
+        "start": 50.28,
+        "end": 50.4
+    },
+    {
+        "text": "quẹt",
+        "start": 50.4,
+        "end": 50.6
+    },
+    {
+        "text": "thẻ.",
+        "start": 50.6,
+        "end": 50.7
+    },
+    {
+        "text": "Hãy",
+        "start": 51.4,
+        "end": 51.62
+    },
+    {
+        "text": "chia",
+        "start": 51.62,
+        "end": 51.72
+    },
+    {
+        "text": "nhỏ",
+        "start": 51.72,
+        "end": 51.88
+    },
+    {
+        "text": "số",
+        "start": 51.88,
+        "end": 52
+    },
+    {
+        "text": "tiền",
+        "start": 52,
+        "end": 52.14
+    },
+    {
+        "text": "đó",
+        "start": 52.14,
+        "end": 52.28
+    },
+    {
+        "text": "ra,",
+        "start": 52.28,
+        "end": 52.44
+    },
+    {
+        "text": "tiết",
+        "start": 52.84,
+        "end": 52.94
+    },
+    {
+        "text": "kiệm",
+        "start": 52.94,
+        "end": 53.08
+    },
+    {
+        "text": "mỗi",
+        "start": 53.08,
+        "end": 53.22
+    },
+    {
+        "text": "tháng",
+        "start": 53.22,
+        "end": 53.38
+    },
+    {
+        "text": "1",
+        "start": 53.38,
+        "end": 53.52
+    },
+    {
+        "text": "ít",
+        "start": 53.52,
+        "end": 53.72
+    },
+    {
+        "text": "từ",
+        "start": 53.72,
+        "end": 53.78
+    },
+    {
+        "text": "bây",
+        "start": 53.78,
+        "end": 53.9
+    },
+    {
+        "text": "giờ,",
+        "start": 53.9,
+        "end": 54.06
+    },
+    {
+        "text": "lúc",
+        "start": 54.4,
+        "end": 54.52
+    },
+    {
+        "text": "mua",
+        "start": 54.52,
+        "end": 54.72
+    },
+    {
+        "text": "sẽ",
+        "start": 54.72,
+        "end": 54.82
+    },
+    {
+        "text": "thấy",
+        "start": 54.82,
+        "end": 55.02
+    },
+    {
+        "text": "cực",
+        "start": 55.02,
+        "end": 55.22
+    },
+    {
+        "text": "kỳ",
+        "start": 55.22,
+        "end": 55.34
+    },
+    {
+        "text": "tự",
+        "start": 55.34,
+        "end": 55.5
+    },
+    {
+        "text": "tin,",
+        "start": 55.5,
+        "end": 55.72
+    },
+    {
+        "text": "vì",
+        "start": 56,
+        "end": 56.12
+    },
+    {
+        "text": "đó",
+        "start": 56.12,
+        "end": 56.28
+    },
+    {
+        "text": "là",
+        "start": 56.28,
+        "end": 56.42
+    },
+    {
+        "text": "tiền",
+        "start": 56.42,
+        "end": 56.64
+    },
+    {
+        "text": "thừa",
+        "start": 56.64,
+        "end": 56.82
+    },
+    {
+        "text": "mình",
+        "start": 56.82,
+        "end": 56.98
+    },
+    {
+        "text": "đã",
+        "start": 56.98,
+        "end": 57.12
+    },
+    {
+        "text": "chuẩn",
+        "start": 57.12,
+        "end": 57.26
+    },
+    {
+        "text": "bị",
+        "start": 57.26,
+        "end": 57.38
+    },
+    {
+        "text": "sẵn.",
+        "start": 57.38,
+        "end": 57.6
+    }
+]
+  </script>
+
+  <!--
+    B-ROLL TIMING — 8 clips × 3-5s, mỗi clip khớp đúng nội dung:
+    broll-1 (13-18s): Tip 1 — mua sắm online, ngáo mua sắm
+    broll-2 (18-23s): Tip 1 — đợi 48 tiếng, hourglass/timer
+    broll-3 (26-30s): Tip 2 — quẹt thẻ tín dụng, điểm thưởng
+    broll-4 (31-35s): Tip 2 — trả sạch cuối tháng, ngân hàng
+    broll-5 (36-41s): Tip 3 — quỹ thoát hiểm, tiết kiệm × 6
+    broll-6 (41-45s): Tip 3 — bị nghỉ việc đột ngột, xe hỏng
+    broll-7 (47-52s): Tip 4 — mục tiêu iPhone, đi đà lạt
+    broll-8 (52-57s): Tip 4 — tiết kiệm từng tháng, heo đất
+  -->
+  <script id="broll-data" type="application/json">
+  [
+    { "id": "broll-1", "start": 13, "end": 18, "zoom": false },
+    { "id": "broll-2", "start": 18, "end": 23, "zoom": false },
+    { "id": "broll-3", "start": 26, "end": 30, "zoom": false },
+    { "id": "broll-4", "start": 31, "end": 35, "zoom": false },
+    { "id": "broll-5", "start": 36, "end": 41, "zoom": false },
+    { "id": "broll-6", "start": 41, "end": 45, "zoom": false },
+    { "id": "broll-7", "start": 47, "end": 52, "zoom": false },
+    { "id": "broll-8", "start": 52, "end": 57, "zoom": false }
+  ]
+  </script>
+
+  <script>
+  (function () {
+    var VIDEO_DURATION = 64;
+
+    function groupWords(words, maxWords) {
+      maxWords = maxWords || 4;
+      var groups = [];
+      var i = 0;
+      while (i < words.length) {
+        var end = Math.min(i + maxWords, words.length);
+        for (var j = i + 1; j < end; j++) {
+          var pause = words[j].start - words[j - 1].end;
+          var hasPunct = /[.,!?;:]$/.test(words[j - 1].text);
+          if (hasPunct || pause > 0.6) {
+            end = j;
+            break;
+          }
+        }
+        groups.push(words.slice(i, end));
+        i = end;
+      }
+      return groups;
+    }
+
+    var transcriptEl = document.getElementById('transcript-data');
+    var WORDS = JSON.parse(transcriptEl ? transcriptEl.textContent : '[]');
+    var GROUPS = groupWords(WORDS, 4);
+    var captionZone = document.getElementById('caption-zone');
+
+    GROUPS.forEach(function (group, gi) {
+      var div = document.createElement('div');
+      div.id = 'cg-' + gi;
+      div.className = 'caption-group';
+
+      var line = document.createElement('div');
+      line.className = 'caption-line';
+
+      group.forEach(function (word, wi) {
+        var span = document.createElement('span');
+        span.id = 'cg-' + gi + '-w' + wi;
+        span.className = 'cw';
+        span.textContent = word.text;
+        line.appendChild(span);
+      });
+
+      div.appendChild(line);
+      captionZone.appendChild(div);
+    });
+
+    var brollEl = document.getElementById('broll-data');
+    var BROLL = JSON.parse(brollEl ? brollEl.textContent : '[]');
+
+    var tl = gsap.timeline({ paused: true });
+
+    // ── Ticker (xuất hiện lúc 1s) ─────────────────────────────────
+    tl.fromTo('#ticker',
+      { y: 72, opacity: 0 },
+      { y: 0,  opacity: 1, duration: 0.4, ease: 'power3.out' },
+      1
+    );
+
+    // ── B-roll Ken Burns ──────────────────────────────────────────
+    BROLL.forEach(function (b, i) {
+      var el = document.getElementById(b.id);
+      var scrim = document.getElementById('broll-scrim');
+      if (!el) return;
+      var dur = b.end - b.start;
+      var prevB = BROLL[i - 1];
+      var nextB = BROLL[i + 1];
+      var consecutivePrev = prevB && (b.start - prevB.end) < 0.15;
+      var consecutiveNext = nextB && (nextB.start - b.end) < 0.15;
+
+      if (consecutivePrev) {
+        // Scrim đã ở opacity 1 — chỉ cross-fade ảnh b-roll
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.inOut' }, b.start - 0.175);
+      } else {
+        tl.to([el, scrim], { opacity: 1, duration: 0.5, ease: 'power2.out' }, b.start);
+      }
+
+      if (b.zoom) {
+        tl.fromTo(el, { scale: 1.0 }, { scale: 1.06, duration: dur, ease: 'none' }, b.start);
+      }
+
+      if (consecutiveNext) {
+        // Scrim giữ nguyên — chỉ fade ảnh b-roll này ra
+        tl.to(el, { opacity: 0, duration: 0.35, ease: 'power2.inOut' }, b.end - 0.175);
+      } else {
+        tl.to([el, scrim], { opacity: 0, duration: 0.5, ease: 'power2.in' }, b.end - 0.5);
+      }
+    });
+
+    // ── B1 Scene: Ngáo mua sắm (13–18s) ─────────────────────────
+    tl.fromTo('#b1-label',     { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 13.3);
+    tl.fromTo('#b1-c1',        { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 13.5);
+    tl.fromTo('#b1-c2',        { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 13.75);
+    tl.fromTo('#b1-c3',        { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 14.0);
+    tl.fromTo('#b1-total-bar', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 14.2);
+    var _b1 = { val: 0 };
+    tl.to(_b1, { val: 1147000, duration: 2.5, ease: 'power2.out',
+      onUpdate: function () {
+        var el = document.getElementById('b1-counter');
+        if (el) el.textContent = Math.round(_b1.val).toLocaleString('vi-VN');
+      }
+    }, 14.2);
+
+    // ── B3 Scene: Thẻ tín dụng (26–30s) ─────────────────────────
+    tl.fromTo('#b3-eyebrow',  { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 26.3);
+    tl.fromTo('#b3-card',     { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 26.5);
+    tl.fromTo('#b3-pts-box',  { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 27.0);
+    var _b3 = { val: 0 };
+    tl.to(_b3, { val: 850, duration: 2.0, ease: 'power2.out',
+      onUpdate: function () {
+        var el = document.getElementById('b3-pts');
+        if (el) el.textContent = Math.round(_b3.val);
+      }
+    }, 27.0);
+
+    // ── B4 Scene: Trả sạch cuối tháng (31–35s) ───────────────────
+    tl.fromTo('#b4-app',  { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 31.3);
+    var _b4 = { val: 4200000 };
+    tl.to(_b4, { val: 0, duration: 1.2, ease: 'power2.inOut',
+      onUpdate: function () {
+        var el = document.getElementById('b4-bal');
+        if (!el) return;
+        var v = Math.round(_b4.val);
+        if (v <= 0) {
+          el.textContent = '₫0';
+          el.style.color = '#00D084';
+        } else {
+          el.textContent = '₫' + v.toLocaleString('vi-VN');
+          el.style.color = '#F5C518';
+        }
+      }
+    }, 32.0);
+    tl.fromTo('#b4-paid', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 33.3);
+
+    // ── B5 Scene: Quỹ khẩn cấp 6 tháng (36–41s) ─────────────────
+    tl.fromTo('#b5-title', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 36.3);
+    tl.fromTo('#b5-sub',   { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 36.55);
+    for (var _m = 1; _m <= 6; _m++) {
+      (function (m) {
+        tl.fromTo('#b5-r' + m,
+          { x: -20, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.25, ease: 'power2.out' },
+          36.7 + (m - 1) * 0.45
+        );
+        tl.fromTo('#b5-f' + m,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.4, ease: 'power2.out', transformOrigin: 'left center' },
+          36.9 + (m - 1) * 0.45
+        );
+      })(_m);
+    }
+    tl.fromTo('#b5-total', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.4)' }, 39.8);
+
+    // ── B6 Scene: Tình huống khẩn cấp (41–45s) ───────────────────
+    tl.fromTo('#b6-eyebrow', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 41.3);
+    tl.fromTo('#b6-a1',      { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 41.6);
+    tl.fromTo('#b6-a2',      { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 42.5);
+
+    // ── B7 Scene: Mục tiêu tiết kiệm (47–52s) ────────────────────
+    tl.fromTo('#b7-header', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, 47.3);
+    tl.fromTo('#b7-g1',     { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 47.6);
+    var _b7p1 = { val: 0 };
+    tl.to(_b7p1, { val: 79, duration: 1.2, ease: 'power2.out',
+      onUpdate: function () {
+        var el = document.getElementById('b7-f1');
+        var pEl = document.getElementById('b7-p1');
+        var pct = Math.round(_b7p1.val);
+        if (el) el.style.width = pct + '%';
+        if (pEl) pEl.textContent = pct + '%';
+      }
+    }, 47.8);
+    tl.fromTo('#b7-g2',     { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 49.0);
+    var _b7p2 = { val: 0 };
+    tl.to(_b7p2, { val: 70, duration: 1.2, ease: 'power2.out',
+      onUpdate: function () {
+        var el = document.getElementById('b7-f2');
+        var pEl = document.getElementById('b7-p2');
+        var pct = Math.round(_b7p2.val);
+        if (el) el.style.width = pct + '%';
+        if (pEl) pEl.textContent = pct + '%';
+      }
+    }, 49.2);
+
+    // ── Karaoke captions ──────────────────────────────────────────
+    GROUPS.forEach(function (group, gi) {
+      var groupEl = document.getElementById('cg-' + gi);
+      if (!groupEl) return;
+
+      var groupStart = group[0].start;
+      var groupEnd   = group[group.length - 1].end;
+
+      if (window.__hyperframes && window.__hyperframes.fitTextFontSize) {
+        var groupText = group.map(function (w) { return w.text; }).join(' ');
+        var fit = window.__hyperframes.fitTextFontSize(groupText, {
+          fontFamily: 'Outfit', fontWeight: 800,
+          maxWidth: 900, baseFontSize: 68, minFontSize: 42,
+        });
+        groupEl.querySelectorAll('.cw').forEach(function (w) {
+          w.style.fontSize = fit.fontSize + 'px';
+        });
+      }
+
+      tl.fromTo(groupEl,
+        { y: 18, opacity: 0, visibility: 'visible' },
+        { y: 0,  opacity: 1, visibility: 'visible', duration: 0.22, ease: 'power3.out' },
+        groupStart
+      );
+
+      group.forEach(function (word, wi) {
+        var wordEl = document.getElementById('cg-' + gi + '-w' + wi);
+        if (!wordEl) return;
+        tl.to(wordEl, {
+          color: '#F5C518', scale: 1.08,
+          textShadow: '0 0 20px rgba(245,197,24,0.6), 0 0 40px rgba(245,197,24,0.3), 0 2px 8px rgba(0,0,0,0.8)',
+          duration: 0.08, ease: 'power2.out',
+        }, word.start);
+        tl.to(wordEl, {
+          color: 'rgba(255,255,255,0.55)', scale: 1.0,
+          textShadow: '0 2px 8px rgba(0,0,0,0.8)',
+          duration: 0.12, ease: 'power2.in',
+        }, word.end);
+      });
+
+      var nextGroupStart = (gi + 1 < GROUPS.length) ? GROUPS[gi + 1][0].start : groupEnd;
+      var fadeOutAt = Math.max(groupEnd - 0.15, nextGroupStart - 0.25);
+      tl.to(groupEl,  { opacity: 0, y: -12, scale: 0.97, duration: 0.15, ease: 'power2.in' }, fadeOutAt);
+      tl.set(groupEl, { opacity: 0, visibility: 'hidden' }, fadeOutAt + 0.15);
+    });
+
+    // ── CTA (6 giây cuối) ─────────────────────────────────────────
+    var ctaStart = VIDEO_DURATION - 6;
+    tl.to('#cta-overlay', { opacity: 1, duration: 0.6, ease: 'power2.out' }, ctaStart);
+    tl.from('.cta-main',   { y: 30, opacity: 0, duration: 0.5, ease: 'power3.out' }, ctaStart + 0.2);
+    tl.from('.cta-button', { scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.5)' }, ctaStart + 0.6);
+    tl.from('.cta-sub',    { y: 20, opacity: 0, duration: 0.4, ease: 'power2.out' }, ctaStart + 0.9);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['tiktok-finance'] = tl;
+
+  })();
+  </script>
+
+</body>
+</html>

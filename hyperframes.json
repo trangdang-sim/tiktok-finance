@@ -1,0 +1,16 @@
+{
+  "version": "1",
+  "compositions": [
+    {
+      "id": "tiktok-finance",
+      "src": "index.html",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "output": {
+    "format": "mp4",
+    "fps": 24,
+    "quality": "standard"
+  }
+}

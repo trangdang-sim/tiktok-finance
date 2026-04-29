@@ -1,0 +1,14 @@
+# Rendered outputs
+output/
+renders/
+snapshots/
+
+# Original unedited host video (replaced by host_fixed.mp4)
+assets/host.mp4
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
